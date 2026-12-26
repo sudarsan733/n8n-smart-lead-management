@@ -1,0 +1,68 @@
+{
+  "name": "Smart Lead Management - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b62d006f-f90f-4eaf-9aca-7d05734a2f3b",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "demi001god@gmail.com",
+        "subject": "=Workflow Failed: {{ $json.workflow.name }}",
+        "message": "=<h2 style=\"color:#dc2626;\">Workflow Failure Alert</h2>  <p>Dear Admin,</p>  <p>An unexpected error occurred in the automation system.</p>  <p><b>Workflow:</b> {{ $json.workflow.name }}</p>  <p><b>Failed Node:</b> {{ $json.execution?.lastNodeExecuted ?? 'Unknown' }}</p>  <p><b>Error:</b> {{ $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'Unknown error' }}</p>  <p><b>Time:</b> {{ $now.toFormat('dd-MM-yyyy HH:mm:ss') }}</p>  <p>Please investigate and resolve the issue.</p>  <p>Regards,<br> Smart Lead Management System</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0b89e432-3ee7-4836-ac24-fe63b4390429",
+      "name": "Send Error Alert.",
+      "webhookId": "0b275b6b-81ce-4027-910e-4c9fae346ecd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TDahaskG2vxFvo2O",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Error Alert.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "41fb1d44-1ebe-4b2e-af59-6aa8ea091577",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3024dcf080b3f1f55ffc56e309a585ff491a5942eea5fa39ffc55a488b0519d5"
+  },
+  "nodeGroups": [],
+  "id": "vL72yyFm4vgDDMlM",
+  "tags": []
+}
