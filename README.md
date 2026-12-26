@@ -27,7 +27,7 @@ An automated lead management system built using n8n to simplify customer enquiry
 
 ## ⚙️ Workflow Architecture
 
-![Workflow](./Screenshot/Main%20Workflow.png)
+![Workflow](./Screenshot/main%20workflow.png)
 
 
 ## 📊 Lead Classification
