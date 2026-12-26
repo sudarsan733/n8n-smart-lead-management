@@ -24,9 +24,11 @@ An automated lead management system built using n8n to simplify customer enquiry
 - HTML
 - Webhooks
 
+
 ## ⚙️ Workflow Architecture
 
-![Workflow](screenshots/main_workflow.png)
+![Workflow](./Screenshot/Main%20Workflow.png)
+
 
 ## 📊 Lead Classification
 
